@@ -113,7 +113,7 @@ export default function Header() {
     <>
       <header className={`site-header${hidden && !open ? ' is-hidden' : ''}${open ? ' menu-open' : ''}`}>
         <div className="container inner">
-          <Brand onClick={close} />
+          <Brand />
           <nav className="main-nav" aria-label="Main">
             {nav.map((item) => (
               <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
@@ -139,7 +139,7 @@ export default function Header() {
                 <div ref={menuRef} id="mobile-menu" className="mobile-menu">
                   <span className="label mobile-menu-eyebrow">Explore Nirmaan Sena</span>
                   <nav aria-label="Mobile">
-                    {[{ href: '/', label: 'Home' }, ...nav].map((item, i) => (
+                    {nav.map((item, i) => (
                       <Link key={item.href} href={item.href} onClick={close} aria-current={isActive(item.href) ? 'page' : undefined}>
                         <span>{item.label}</span><ArrowRight size={20} /><small>0{i}</small>
                       </Link>
