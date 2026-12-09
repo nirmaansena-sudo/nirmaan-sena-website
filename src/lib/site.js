@@ -29,6 +29,7 @@ export const whatsappLink = (text = 'Hello Nirmaan Sena, I would like to discuss
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
+  { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
   { href: '/services', label: 'Services' },
   { href: '/about', label: 'About' },

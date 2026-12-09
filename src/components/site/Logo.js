@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 const originalLogo = '/brand/nirmaan-sena-original.png';
 
 // Display the supplied artwork directly, without redrawing the brand mark.
@@ -14,9 +12,9 @@ export function LogoMark({ className = 'brand-mark', title }) {
   );
 }
 
-export function Brand({ onClick, stacked = false }) {
+export function Brand({ stacked = false }) {
   return (
-    <Link href="/" className={`brand${stacked ? ' brand--stacked' : ''}`} aria-label="Nirmaan Sena — home" onClick={onClick}>
+    <div className={`brand${stacked ? ' brand--stacked' : ''}`} aria-label="Nirmaan Sena">
       {stacked ? (
         <img className="brand-original" src={originalLogo} width="640" height="640" alt="" />
       ) : (
@@ -27,6 +25,6 @@ export function Brand({ onClick, stacked = false }) {
           </svg>
         </>
       )}
-    </Link>
+    </div>
   );
 }
