@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useMemo } from 'react';
+import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ProjectCard from './ProjectCard';
 import { categories } from '@/lib/site';
@@ -22,14 +22,8 @@ function ProjectBrowserFromUrl({ projects }) {
 }
 
 function ProjectBrowserView({ projects, active }) {
-  const counts = useMemo(() => {
-    const c = {};
-    for (const p of projects) c[p.category] = (c[p.category] || 0) + 1;
-    return c;
-  }, [projects]);
-
   const visible = active === 'all' ? projects : projects.filter((p) => p.category === active);
-  const available = categories.filter((c) => counts[c.key]);
+  const available = categories.filter((c) => projects.some((p) => p.category === c.key));
 
   const choose = (key) => {
     const url = new URL(window.location.href);
@@ -44,17 +38,14 @@ function ProjectBrowserView({ projects, active }) {
         <div className="container">
           <div className="filters" role="toolbar" aria-label="Filter projects">
             <button type="button" className="filter-btn" aria-pressed={active === 'all'} onClick={() => choose('all')}>
-              All <sup>{projects.length}</sup>
+              All
             </button>
             {available.map((c) => (
               <button key={c.key} type="button" className="filter-btn" aria-pressed={active === c.key} onClick={() => choose(c.key)}>
-                {c.label} <sup>{counts[c.key]}</sup>
+                {c.label}
               </button>
             ))}
           </div>
-          <span className="label filter-count" aria-live="polite">
-            {String(visible.length).padStart(2, '0')} {visible.length === 1 ? 'project' : 'projects'}
-          </span>
         </div>
       </div>
 
