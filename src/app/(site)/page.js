@@ -1,21 +1,19 @@
 import Link from 'next/link';
 import Img from '@/components/site/Img';
-import CountUp from '@/components/site/CountUp';
 import ProjectCard from '@/components/site/ProjectCard';
 import ServiceList from '@/components/site/ServiceList';
 import BrandMarquee from '@/components/site/BrandMarquee';
 import { CtaBand, SectionHead } from '@/components/site/Blocks';
 import { ProcessSection, StandardsSection } from '@/components/site/Sections';
 import { ArrowRight, ArrowUpRight } from '@/components/site/Icons';
-import { getProjectHighlights, getPublishedProjects } from '@/lib/projects';
-import { categoryLabel, materialBrands, principles, services, site, stats } from '@/lib/site';
+import { getPublishedProjects } from '@/lib/projects';
+import { materialBrands, principles, services, site } from '@/lib/site';
 
 export const revalidate = 300;
 export const metadata = { alternates: { canonical: '/' } };
 
 export default async function HomePage() {
-  const [projects, highlights] = await Promise.all([getPublishedProjects(), getProjectHighlights()]);
-  const hero = highlights.homeHero[0];
+  const projects = await getPublishedProjects();
   const featured = highlights.homeSelected;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'GeneralContractor', name: site.legalName,
@@ -43,29 +41,7 @@ export default async function HomePage() {
               <Link className="link-arrow" href="/projects">Explore our work <ArrowUpRight size={17} /></Link>
             </div>
           </div>
-          {hero ? (
-            <figure className="home-hero-project">
-              <Link className="frame home-hero-photo" href={`/projects/${hero.slug}`} aria-label={`Explore ${hero.title}`}>
-                <Img src={hero.cover?.url} alt={hero.cover?.caption || hero.title} sizes="100vw" priority />
-                <span className="home-photo-link" aria-hidden="true"><ArrowUpRight size={26} /></span>
-              </Link>
-              <figcaption className="home-hero-caption">
-                <Link href={`/projects/${hero.slug}`} className="home-project-title">{hero.title} <ArrowUpRight size={15} /></Link>
-                <span className="label">{categoryLabel(hero.category)} <span aria-hidden="true">/</span> {[hero.location, hero.city].filter(Boolean).join(', ')}</span>
-              </figcaption>
-            </figure>
-          ) : null}
           <div className="home-signature"><span>Neev se nirmaan tak.</span><span className="label">From foundation to finish</span></div>
-        </div>
-      </section>
-
-      <section className="stats-band" aria-label="Nirmaan Sena in numbers">
-        <div className="container stats">
-          {stats.map((s, i) => (
-            <div className="stat" key={s.label} data-reveal="" style={{ '--d': `${i * 70}ms` }}>
-              <span className="stat-value"><CountUp value={s.value} /></span><span className="stat-label">{s.label}</span>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -90,7 +66,7 @@ export default async function HomePage() {
           <div className="container">
             <SectionHead index="02" label="Selected work" title={<>Spaces with<br /><em>a story to tell.</em></>}>
               <p>Homes, cafés and workplaces. A selection of projects shaped around the people who use them.</p>
-              <Link className="link-arrow" href="/projects">View all projects <sup>{String(projects.length).padStart(2, '0')}</sup> <ArrowUpRight size={17} /></Link>
+              <Link className="link-arrow" href="/projects">View all projects <ArrowUpRight size={17} /></Link>
             </SectionHead>
             <div className={`home-projects home-projects-${featured.length}`}>
               {featured.map((project, i) => <ProjectCard key={project.id} project={project} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" style={{ '--d': `${i * 90}ms` }} />)}
