@@ -2,7 +2,6 @@ import ProjectBrowser from '@/components/site/ProjectBrowser';
 import ProjectSpotlight from '@/components/site/ProjectSpotlight';
 import { CtaBand, RevealLines } from '@/components/site/Blocks';
 import { getProjectHighlights, getPublishedProjects } from '@/lib/projects';
-import { pad2 } from '@/lib/format';
 
 export const revalidate = 300;
 
@@ -19,7 +18,7 @@ export default async function ProjectsPage() {
       <section className="page-hero">
         <div className="container grid">
           <span className="label" data-reveal="fade">
-            Projects — {pad2(projects.length)}
+            Projects
           </span>
           <RevealLines lines={['Work you can', 'walk through.']} />
           <p className="lead" data-reveal="" style={{ '--d': '300ms' }}>
