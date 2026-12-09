@@ -1,6 +1,8 @@
 /* Homepage composition and curated features. Shared typography lives in globals.css. */
 /* The sticky header already occupies its own space in normal document flow. */
-.home-hero { padding-block: clamp(22px, 2.5vw, 36px) 28px; }
+.home-hero { position: relative; isolation: isolate; padding-block: clamp(22px, 2.5vw, 36px) 28px; background: url('/images/home-interior-banner.jpg') center 54% / cover no-repeat; }
+.home-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(245,242,235,.94) 0%, rgba(245,242,235,.82) 48%, rgba(245,242,235,.46) 100%); }
+.home-hero > .container { position: relative; }
 .home-hero-top { display: flex; justify-content: space-between; gap: 20px; color: var(--text-2); }
 .home-location { display: flex; align-items: center; gap: 22px; }
 .home-hero-heading { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: end; margin: 24px 0; padding-bottom: 26px; border-bottom: 1px solid var(--line-strong); }
@@ -9,16 +11,9 @@
 .home-hero-heading em, .home-philosophy em, .home-selected em, .home-services em, .cta-band em { font-weight: inherit; color: var(--amber-ink); }
 .home-hero-intro { max-width: 380px; justify-self: end; padding-bottom: 8px; }
 .home-hero-intro p { font-size: .875rem; line-height: 1.75; color: var(--text-2); margin-bottom: 14px; }
-.home-hero-photo { display: block; position: relative; aspect-ratio: 2.6; max-height: 500px; background: var(--paper-2); overflow: hidden; }
+/* The former featured-project photo is now the full-section hero background. */
 /* Slight overscan removes the cover photo's thin outer edge from the frame. */
-.home-hero-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.025); transition: transform 1.2s var(--ease); }
-.home-hero-photo:hover img { transform: scale(1.045); }
-.home-photo-link { position: absolute; bottom: 26px; right: 26px; width: 60px; height: 60px; border: 1px solid rgba(255,255,255,.75); color: #fff; background: rgba(0,0,0,.28); border-radius: 50%; display: grid; place-items: center; backdrop-filter: blur(8px); transition: background .2s; }
-.home-hero-photo:hover .home-photo-link { background: var(--ink); }
-.home-hero-caption { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line-strong); }
-.home-project-title { font-size: .95rem; display: inline-flex; align-items: center; gap: 16px; }
-.home-hero-caption .label { font-size: .61rem; color: var(--text-2); }
-.home-hero-caption .label > span { margin: 0 12px; opacity: .5; }
+
 .home-signature { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0 0; color: var(--text-2); }
 .home-signature > span:first-child { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; }
 .home-signature .label { font-size: .6rem; align-self: center; }
@@ -54,8 +49,6 @@
 .spotlight-copy .link-arrow { margin-top: auto; }
 @media (max-width: 1000px) {
   .home-hero-heading { grid-template-columns: 1.6fr 1fr; gap: 30px; }
-  .home-hero-caption { align-items: flex-start; }
-  .home-hero-caption .label { max-width: 45%; text-align: right; }
 }
 @media (min-width: 601px) and (max-width: 900px) {
   .home-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -66,13 +59,8 @@
   .home-hero-heading h1 { font-size: clamp(1.85rem, 6.8vw, 3rem); }
   .home-hero-intro { max-width: 490px; justify-self: start; }
   .home-hero-intro p { margin-bottom: 18px; }
-  .home-hero-photo { aspect-ratio: 1.55; }
   .home-hero-top .label { font-size: .6rem; }
   .home-location { display: none; }
-  .home-hero-caption { flex-direction: column; gap: 2px; padding-block: 6px 12px; }
-  .home-hero-caption .label { max-width: none; text-align: left; font-size: .625rem; letter-spacing: .08em; }
-  .home-project-title { min-height: 44px; font-size: .82rem; }
-  .home-photo-link { width: 46px; height: 46px; right: 16px; bottom: 16px; }
   .project-spotlight { grid-template-columns: 1fr; }
   .spotlight-image { min-height: 0; aspect-ratio: 1.3; }
   .spotlight-copy { padding: 30px 24px 38px; }
@@ -93,7 +81,7 @@
   .home-hero-heading h1 { font-size: 1.8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-hero-photo img, .spotlight-image img { transition: none; }
+  .spotlight-image img { transition: none; }
   /* This logo strip is intentionally continuous; other site motion stays reduced. */
   .brand-marquee-group { animation-duration: var(--brand-scroll-duration) !important; animation-iteration-count: infinite !important; }
 }
