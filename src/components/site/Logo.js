@@ -12,7 +12,7 @@ export function LogoMark({ className = 'brand-mark', title }) {
   );
 }
 
-export function Brand({ onClick, stacked = false }) {
+export function Brand({ stacked = false }) {
   return (
     <div className={`brand${stacked ? ' brand--stacked' : ''}`} aria-label="Nirmaan Sena">
       {stacked ? (
