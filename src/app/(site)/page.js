@@ -1,19 +1,18 @@
 import Link from 'next/link';
-import Img from '@/components/site/Img';
 import ProjectCard from '@/components/site/ProjectCard';
 import ServiceList from '@/components/site/ServiceList';
 import BrandMarquee from '@/components/site/BrandMarquee';
 import { CtaBand, SectionHead } from '@/components/site/Blocks';
 import { ProcessSection, StandardsSection } from '@/components/site/Sections';
 import { ArrowRight, ArrowUpRight } from '@/components/site/Icons';
-import { getPublishedProjects } from '@/lib/projects';
+import { getProjectHighlights } from '@/lib/projects';
 import { materialBrands, principles, services, site } from '@/lib/site';
 
 export const revalidate = 300;
 export const metadata = { alternates: { canonical: '/' } };
 
 export default async function HomePage() {
-  const projects = await getPublishedProjects();
+  const highlights = await getProjectHighlights();
   const featured = highlights.homeSelected;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'GeneralContractor', name: site.legalName,
