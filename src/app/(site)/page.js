@@ -6,7 +6,6 @@ import { CtaBand, SectionHead } from '@/components/site/Blocks';
 import { ProcessSection, StandardsSection } from '@/components/site/Sections';
 import { ArrowRight, ArrowUpRight } from '@/components/site/Icons';
 import { getProjectHighlights } from '@/lib/projects';
-import { imageUrl, isResizable } from '@/lib/media';
 import { materialBrands, principles, services, site } from '@/lib/site';
 
 export const revalidate = 300;

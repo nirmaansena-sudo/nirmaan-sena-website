@@ -1,6 +1,6 @@
 /* Homepage composition and curated features. Shared typography lives in globals.css. */
 /* The sticky header already occupies its own space in normal document flow. */
-.home-hero { position: relative; isolation: isolate; padding-block: clamp(22px, 2.5vw, 36px) 28px; background: var(--home-hero-image, none) center 54% / cover no-repeat, var(--paper); }
+.home-hero { position: relative; isolation: isolate; padding-block: clamp(22px, 2.5vw, 36px) 28px; background: url('https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400') center 54% / cover no-repeat; }
 .home-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(245,242,235,.94) 0%, rgba(245,242,235,.82) 48%, rgba(245,242,235,.46) 100%); }
 .home-hero > .container { position: relative; }
 .home-hero-top { display: flex; justify-content: space-between; gap: 20px; color: var(--text-2); }
