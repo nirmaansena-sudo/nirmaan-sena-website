@@ -14,7 +14,7 @@ export function LogoMark({ className = 'brand-mark', title }) {
 
 export function Brand({ stacked = false }) {
   return (
-    <div className={`brand${stacked ? ' brand--stacked' : ''}`} aria-label="Nirmaan Sena">
+    <div className={`brand${stacked ? ' brand--stacked' : ''}`} role="img" aria-label="Nirmaan Sena">
       {stacked ? (
         <img className="brand-original" src={originalLogo} width="640" height="640" alt="" />
       ) : (
