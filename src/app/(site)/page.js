@@ -15,6 +15,7 @@ export default async function HomePage() {
   const highlights = await getProjectHighlights();
   const featured = highlights.homeSelected;
   const heroCover = featured[0]?.cover?.url;
+  const heroBackground = isResizable(heroCover) ? `url(${JSON.stringify(imageUrl(heroCover, 2400))})` : undefined;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'GeneralContractor', name: site.legalName,
     alternateName: site.name, url: site.url, telephone: site.phone.replace(/\s/g, ''), email: site.email,
@@ -26,6 +27,7 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <section className="home-hero" style={heroCover ? { backgroundImage: `url("${imageUrl(heroCover)}")` } : undefined}>
+      <section className="home-hero" style={heroBackground ? { '--home-hero-image': heroBackground } : undefined}>
         <div className="container">
           <div className="home-hero-top" data-reveal="fade">
             <span className="label">Architecture · Construction · Interiors</span>

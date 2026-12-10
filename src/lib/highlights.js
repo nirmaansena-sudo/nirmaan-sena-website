@@ -1,6 +1,5 @@
 /** Independent, ordered project placements. Saved empty lists intentionally hide a placement. */
 export const HIGHLIGHT_PLACEMENTS = [
-  { key: 'homeHero', title: 'Home · hero', description: 'The opening photograph and project link on the home page.', limit: 1, href: '/' },
   { key: 'homeSelected', title: 'Home · selected work', description: 'Up to three projects, in the exact order you choose.', limit: 3, href: '/#selected-work' },
   { key: 'projectsSpotlight', title: 'Projects · spotlight', description: 'A featured project above the full project collection.', limit: 1, href: '/projects' },
   { key: 'aboutSpotlight', title: 'About · project story', description: 'A project that represents the studio and its approach.', limit: 1, href: '/about' },
@@ -18,7 +17,6 @@ export function initialHighlights(projects, settings) {
   const ordered = [...published.filter((project) => project.featured), ...published.filter((project) => !project.featured)];
   const ids = (list) => list.map((project) => project.id);
   return {
-    homeHero: ids(ordered.slice(0, 1)),
     homeSelected: ids(ordered.length > 1 ? ordered.slice(1, 4) : ordered),
     projectsSpotlight: ids(ordered.slice(0, 1)),
     aboutSpotlight: ids(ordered.slice(1, 2).length ? ordered.slice(1, 2) : ordered.slice(0, 1)),
