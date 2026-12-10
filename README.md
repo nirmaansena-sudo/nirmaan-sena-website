@@ -62,7 +62,7 @@ Open **Dashboard → Highlights** (`/admin/highlights`) to manage these areas in
 - **About · project story:** one project to represent the studio.
 - **Services · featured project:** one project illustrating your services.
 
-Choose published projects in each selector and click **Save highlights**. The same project can appear in multiple areas. Choose **No project** to leave an area empty. If Home · selected work has no first project with a cover, the homepage uses its default hero image. Saving updates the public pages immediately. Reordering the full project collection does not change saved highlights.
+Choose published projects in each selector and click **Save highlights**. The same project can appear in multiple areas. Clearing the first Home · selected work slot promotes the next remaining project to first place, and its cover supplies the hero image. The default hero image is used only when no selected project remains or the first remaining project has no cover. Saving updates the public pages immediately. Reordering the full project collection does not change saved highlights.
 
 For existing installations, the previous `featured` flags and project order supply the initial selections until Highlights is saved for the first time. After that first save, Highlights is the source of truth; legacy `featured` values no longer control these areas. No manual database migration is needed. Selections are stored in `.data/store.json` in local mode or the MongoDB `settings` collection in production.
 
@@ -127,7 +127,7 @@ Check these names against what the automation system expects, and rename them in
 
 The site pairs warm-white pages with the original construction yellow for highlighted panels and a true black footer. Compact Lora headings and Manrope body text keep the premium character; Archivo restores the original bold, condensed number styling, with IBM Plex Mono for numeric labels. Fonts are self-hosted by Next.js. Aligned project cards, clear divider lines, tighter spacing and a tap-to-call navbar icon work across desktop and mobile. Phone layouts use larger tap targets, readable form fields and a two-column numbers band.
 
-Choose the homepage hero photograph by placing a published, wide-cover project first in **Admin → Highlights → Home · selected work**. The first project’s cover is used as the hero background; when that slot is empty or has no cover, the site’s default hero image is used. The following selected projects appear in the work section. Other highlight areas have independent selections and order.
+Choose the homepage hero photograph by placing a published, wide-cover project first in **Admin → Highlights → Home · selected work**. Clearing that slot promotes the next selected project to first; its cover then supplies the hero. The site’s default hero image is used only when no selected project remains or the first remaining project has no cover. The following selected projects appear in the work section. Other highlight areas have independent selections and order.
 
 ## 6. Changing text, colours and logo
 
