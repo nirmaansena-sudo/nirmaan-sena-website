@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import ProjectCard from '@/components/site/ProjectCard';
 import ServiceList from '@/components/site/ServiceList';
-import BrandMarquee from '@/components/site/BrandMarquee';
 import { CtaBand, SectionHead } from '@/components/site/Blocks';
 import { ProcessSection, StandardsSection } from '@/components/site/Sections';
 import { ArrowRight, ArrowUpRight } from '@/components/site/Icons';
 import { getProjectHighlights } from '@/lib/projects';
-import { materialBrands, principles, services, site } from '@/lib/site';
+import { imageUrl } from '@/lib/media';
+import { principles, services, site } from '@/lib/site';
 
 export const revalidate = 300;
 export const metadata = { alternates: { canonical: '/' } };
@@ -14,6 +14,7 @@ export const metadata = { alternates: { canonical: '/' } };
 export default async function HomePage() {
   const highlights = await getProjectHighlights();
   const featured = highlights.homeSelected;
+  const heroCover = featured[0]?.cover?.url;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'GeneralContractor', name: site.legalName,
     alternateName: site.name, url: site.url, telephone: site.phone.replace(/\s/g, ''), email: site.email,
@@ -24,7 +25,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <section className="home-hero">
+      <section className="home-hero" style={heroCover ? { backgroundImage: `url("${imageUrl(heroCover)}")` } : undefined}>
         <div className="container">
           <div className="home-hero-top" data-reveal="fade">
             <span className="label">Architecture · Construction · Interiors</span>
@@ -85,13 +86,6 @@ export default async function HomePage() {
       </section>
       <ProcessSection index="04" />
       <StandardsSection index="05" />
-      <section className="section-tight home-materials">
-        <div className="container">
-          <p className="label">A considered palette. A trusted foundation.</p>
-          <p className="home-materials-note">Materials we procure and install</p>
-          <BrandMarquee brands={materialBrands} />
-        </div>
-      </section>
       <CtaBand title={<>Your next chapter,<br /><em>beautifully built.</em></>} text="Tell us what you have in mind. We’ll start with a conversation, a site visit and a clear plan for the way forward." />
     </>
   );
