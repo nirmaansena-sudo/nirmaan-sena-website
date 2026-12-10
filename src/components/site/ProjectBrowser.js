@@ -50,6 +50,7 @@ function ProjectBrowserView({ projects, active }) {
       </div>
 
       <div className="container">
+        <span className="sr-only" aria-live="polite" aria-atomic="true">Results: {visible.length}</span>
         <div className="grid project-grid" key={active}>
           {visible.length === 0 ? (
             <p className="empty">No projects in this category yet.</p>
